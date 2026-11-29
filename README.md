@@ -1,6 +1,6 @@
 # MiniERP GUI
 
-Trabajo practico 1 - Tecnologias Emergentes (FIUNI).
+Tecnologias Emergentes (FIUNI).
 
 Es una interfaz en React para consumir la API de MiniERP que nos pasaron:
 https://minierp.rbnetto.dev
