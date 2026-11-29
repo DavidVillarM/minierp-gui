@@ -2,7 +2,7 @@
 
 Tecnologias Emergentes (FIUNI).
 
-Es una interfaz en React para consumir la API de MiniERP que nos pasaron:
+Es una interfaz en React para consumir la API de MiniERP:
 https://minierp.rbnetto.dev
 
 Docs de la API: https://minierp.rbnetto.dev/api/docs/
