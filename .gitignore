@@ -14,14 +14,14 @@ dist-ssr
 .env
 .env.*
 
-# Material del TP (no es código)
+# Material del TP
 *.pdf
+.DS_Store
 
-# Editor directories and files
+# Editor
 .vscode/*
 !.vscode/extensions.json
 .idea
-.DS_Store
 *.suo
 *.ntvs*
 *.njsproj

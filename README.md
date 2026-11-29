@@ -1,72 +1,35 @@
-# MiniERP — Interfaz gráfica
+# MiniERP GUI
 
-Aplicación frontend en React para el servicio API [MiniERP](https://github.com/Piuliss/mini-erp).
+Frontend React para la API MiniERP (TP1 - Tecnologias Emergentes, FIUNI).
 
-## Tecnologías
+API: https://minierp.rbnetto.dev
 
-- React (Vite)
-- Tailwind CSS
-- React Router
-- Axios
-- Autenticación JWT contra `https://minierp.rbnetto.dev`
+## Estado actual (partes 1-3)
 
-## Funcionalidades
+- Proyecto Vite + React + Tailwind
+- Login con JWT
+- Menu superior + cerrar sesion
+- Pantalla de inicio (placeholder)
 
-1. **Login** con email y contraseña (JWT)
-2. **Navegación** con sidebar (Inicio / Productos / Cerrar sesión)
-3. **Productos / Inventario**: listar, crear, editar y eliminar
+Pendiente: modulo de productos (parte 4).
 
-## Requisitos
-
-- Node.js 18+
-- npm
-
-## Instalación y ejecución
+## Como correr
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abrí la URL que muestra Vite (por defecto `http://localhost:5173`).
+Usuarios de prueba de la API:
 
-Para build de producción:
+- admin@minierp.com / test123456
 
-```bash
-npm run build
-npm run preview
-```
-
-## Credenciales de prueba (API)
-
-| Usuario | Email               | Contraseña  |
-|---------|---------------------|-------------|
-| admin   | admin@minierp.com   | test123456  |
-| manager | manager@minierp.com | test123456  |
-| sales   | sales@minierp.com   | test123456  |
-
-> La base de producción se reinicia diariamente; si el login falla, puede ser por ese reinicio.
-
-## Estructura del proyecto
+## Estructura
 
 ```
 src/
-  api/          # Cliente HTTP y endpoints
-  components/   # Layout, rutas protegidas
-  context/      # AuthContext (sesión JWT)
-  pages/        # Login, Inicio, Productos
+  api/         cliente axios + auth
+  context/     sesion JWT
+  components/  layout y ruta protegida
+  pages/       login e inicio
 ```
-
-## API utilizada
-
-- Login: `POST /api/users/users/login/`
-- Perfil: `GET /api/users/users/profile/`
-- Productos: `GET|POST /api/inventory/products/`
-- Producto: `GET|PUT|DELETE /api/inventory/products/{id}/`
-- Categorías: `GET /api/inventory/categories/`
-
-Documentación Swagger: https://minierp.rbnetto.dev/api/docs/
-
-## Materia
-
-Tecnologías Emergentes – Front-End · FIUNI · Trabajo Práctico N° 1

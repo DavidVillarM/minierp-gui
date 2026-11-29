@@ -6,8 +6,8 @@ export default function ProtectedRoute({ children }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-100">
-        <p className="text-slate-600">Cargando sesión...</p>
+      <div className="flex min-h-screen items-center justify-center">
+        <p className="text-sm text-gray-600">Cargando...</p>
       </div>
     )
   }

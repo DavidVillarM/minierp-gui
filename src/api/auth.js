@@ -19,6 +19,6 @@ export async function logout(refreshToken) {
       refresh_token: refreshToken,
     })
   } catch {
-    // Si falla el logout remoto, igual limpiamos sesión local
+    // si falla en el server igual cerramos local
   }
 }

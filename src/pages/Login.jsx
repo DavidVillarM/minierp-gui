@@ -5,8 +5,8 @@ import { useAuth } from '../context/AuthContext'
 export default function Login() {
   const { login, isAuthenticated, loading } = useAuth()
   const navigate = useNavigate()
-  const [email, setEmail] = useState('admin@minierp.com')
-  const [password, setPassword] = useState('test123456')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
@@ -14,8 +14,8 @@ export default function Login() {
     return <Navigate to="/" replace />
   }
 
-  async function handleSubmit(event) {
-    event.preventDefault()
+  async function handleSubmit(e) {
+    e.preventDefault()
     setError('')
     setSubmitting(true)
 
@@ -23,75 +23,59 @@ export default function Login() {
       await login(email.trim(), password)
       navigate('/')
     } catch (err) {
-      const message =
+      const msg =
         err.response?.data?.detail ||
         err.response?.data?.error ||
-        err.message ||
-        'No se pudo iniciar sesión'
-      setError(typeof message === 'string' ? message : 'Credenciales inválidas')
+        'Email o contraseña incorrectos'
+      setError(typeof msg === 'string' ? msg : 'No se pudo iniciar sesión')
     } finally {
       setSubmitting(false)
     }
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900 px-4">
-      <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl">
-        <div className="mb-8 text-center">
-          <h1 className="text-2xl font-bold text-slate-900">MiniERP</h1>
-          <p className="mt-2 text-sm text-slate-500">
-            Iniciá sesión para gestionar el inventario
-          </p>
-        </div>
+    <div className="flex min-h-screen items-center justify-center bg-gray-200 px-4">
+      <form
+        onSubmit={handleSubmit}
+        className="w-full max-w-sm border border-gray-400 bg-white p-6"
+      >
+        <h1 className="mb-1 text-xl font-bold">MiniERP</h1>
+        <p className="mb-5 text-sm text-gray-600">Iniciar sesión</p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="email" className="mb-1 block text-sm font-medium text-slate-700">
-              Email
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-200"
-            />
-          </div>
+        <label className="mb-1 block text-sm" htmlFor="email">
+          Email
+        </label>
+        <input
+          id="email"
+          type="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="mb-3 w-full border border-gray-400 px-2 py-1.5 text-sm"
+        />
 
-          <div>
-            <label htmlFor="password" className="mb-1 block text-sm font-medium text-slate-700">
-              Contraseña
-            </label>
-            <input
-              id="password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-200"
-            />
-          </div>
+        <label className="mb-1 block text-sm" htmlFor="password">
+          Contraseña
+        </label>
+        <input
+          id="password"
+          type="password"
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="mb-3 w-full border border-gray-400 px-2 py-1.5 text-sm"
+        />
 
-          {error && (
-            <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
-              {error}
-            </div>
-          )}
+        {error && <p className="mb-3 text-sm text-red-600">{error}</p>}
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-md bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {submitting ? 'Ingresando...' : 'Ingresar'}
-          </button>
-        </form>
-
-        <p className="mt-6 text-center text-xs text-slate-400">
-          Usuario de prueba: admin@minierp.com
-        </p>
-      </div>
+        <button
+          type="submit"
+          disabled={submitting}
+          className="w-full bg-blue-700 px-3 py-2 text-sm text-white hover:bg-blue-800 disabled:opacity-50"
+        >
+          {submitting ? 'Espere...' : 'Entrar'}
+        </button>
+      </form>
     </div>
   )
 }

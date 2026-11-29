@@ -30,7 +30,7 @@ export function AuthProvider({ children }) {
     const refresh = data.refresh_token || data.refresh
 
     if (!access) {
-      throw new Error('La API no devolvió un token de acceso')
+      throw new Error('No se recibio token')
     }
 
     localStorage.setItem('access_token', access)
@@ -67,9 +67,9 @@ export function AuthProvider({ children }) {
 }
 
 export function useAuth() {
-  const context = useContext(AuthContext)
-  if (!context) {
-    throw new Error('useAuth debe usarse dentro de AuthProvider')
+  const ctx = useContext(AuthContext)
+  if (!ctx) {
+    throw new Error('useAuth fuera de AuthProvider')
   }
-  return context
+  return ctx
 }

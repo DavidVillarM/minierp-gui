@@ -1,9 +1,7 @@
 import axios from 'axios'
 
-const API_BASE_URL = 'https://minierp.rbnetto.dev'
-
 const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: 'https://minierp.rbnetto.dev',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -32,4 +30,3 @@ api.interceptors.response.use(
 )
 
 export default api
-export { API_BASE_URL }
