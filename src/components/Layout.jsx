@@ -27,6 +27,14 @@ export default function Layout() {
             >
               Inicio
             </NavLink>
+            <NavLink
+              to="/productos"
+              className={({ isActive }) =>
+                isActive ? 'underline' : 'hover:underline'
+              }
+            >
+              Productos
+            </NavLink>
           </nav>
         </div>
         <div className="flex items-center gap-3 text-sm">
