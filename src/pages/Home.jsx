@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 export default function Home() {
@@ -10,8 +11,10 @@ export default function Home() {
       <p className="mt-2 text-sm text-gray-700">
         Hola {nombre}. Sesión iniciada correctamente.
       </p>
-      <p className="mt-4 text-sm text-gray-500">
-        (El módulo de productos se agrega en la siguiente parte.)
+      <p className="mt-4 text-sm">
+        <Link to="/productos" className="text-blue-700 hover:underline">
+          Ir a productos
+        </Link>
       </p>
     </div>
   )
