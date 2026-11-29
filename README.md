@@ -1,6 +1,6 @@
 # MiniERP GUI
 
-Frontend React para la API MiniERP (TP1 - Tecnologias Emergentes, FIUNI).
+Frontend React para la API MiniERP (Tecnologias Emergentes, FIUNI).
 
 API: https://minierp.rbnetto.dev
 
