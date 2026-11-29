@@ -1,35 +1,41 @@
 # MiniERP GUI
 
-Frontend React para la API MiniERP (Tecnologias Emergentes, FIUNI).
+Trabajo practico 1 - Tecnologias Emergentes (FIUNI).
 
-API: https://minierp.rbnetto.dev
+Es una interfaz en React para consumir la API de MiniERP que nos pasaron:
+https://minierp.rbnetto.dev
 
-## Estado actual (partes 1-3)
+Docs de la API: https://minierp.rbnetto.dev/api/docs/
 
-- Proyecto Vite + React + Tailwind
+## Que tiene
+
 - Login con JWT
-- Menu superior + cerrar sesion
-- Pantalla de inicio (placeholder)
+- Menu (Inicio / Productos / Categorias / Clientes / Ventas)
+- CRUD de productos (listar, crear, editar, borrar)
+- Listado de categorias, clientes y ventas (solo GET / consulta)
 
-Pendiente: modulo de productos (parte 4).
+Stack: React + Vite + Tailwind + Axios + React Router.
 
-## Como correr
+## Como levantarlo
 
 ```bash
 npm install
 npm run dev
 ```
 
+Despues abrir la URL que muestra Vite (casi siempre http://localhost:5173).
+
 Usuarios de prueba de la API:
-
 - admin@minierp.com / test123456
+- manager@minierp.com / test123456
 
-## Estructura
+Ojo: la base de produccion se reinicia todas las noches, si un dia no anda el login puede ser por eso.
 
-```
-src/
-  api/         cliente axios + auth
-  context/     sesion JWT
-  components/  layout y ruta protegida
-  pages/       login e inicio
-```
+## Carpetas
+
+- `src/api` -> llamadas a la API
+- `src/context` -> sesion / token
+- `src/pages` -> pantallas
+- `src/components` -> layout y ruta protegida
+
+Repo: https://github.com/DavidVillarM/minierp-gui
